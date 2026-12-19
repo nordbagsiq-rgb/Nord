@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#34141A" />
+  <title>NORD | جانتای نورالدین - ناونیشان و پەیوەندی</title>
+
+  <!-- Google Fonts: Noto Sans Arabic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #472027;
+      --bg-mid: #34141A;
+      --bg-deep: #220B10;
+      --card-top: #421D24;
+      --card-bot: #311218;
+      --gold: #CAA76C;
+      --gold-light: #DFC390;
+      --gold-dark: #B38D50;
+      --ivory: #F6EFE2;
+      --muted: #D5C3AE;
+      --btn-bg: rgba(24, 8, 12, 0.42);
+      --btn-bg-hover: rgba(202, 167, 108, 0.14);
+      --border-gold: rgba(202, 167, 108, 0.28);
+      --border-gold-strong: rgba(202, 167, 108, 0.58);
+      --wa-bg: rgba(20, 52, 34, 0.42);
+      --wa-bg-hover: rgba(28, 70, 45, 0.58);
+      --wa-border: rgba(79, 209, 124, 0.36);
+      --wa-sub: #B9ECCB;
+      --wa-icon: #4FD17C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
+      color: var(--ivory);
+      font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 10px 24px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Force connected letters on all Kurdish & Arabic text */
+    [lang="ckb"], [lang="ar"], .rtl-text, .btn-title, .btn-sub-rtl, .section-label, .bag-ku, .bag-ar, .brand-ku, .brand-subtitle-ar, .footer-sub, .footer-note, .toast {
+      letter-spacing: 0 !important;
+    }
+
+    /* Subtle ambient glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(223, 195, 144, 0.12) 0%, rgba(223, 195, 144, 0) 48%),
+        radial-gradient(circle at 50% 108%, rgba(179, 141, 80, 0.08) 0%, rgba(179, 141, 80, 0) 44%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Centered Luxury Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      border: 1px solid rgba(202, 167, 108, 0.36);
+      border-radius: 24px;
+      padding: 20px 14px 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(223, 195, 144, 0.18);
+      animation: cardFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: hidden;
+    }
+
+    /* Delicate double inner gold frame */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(202, 167, 108, 0.20);
+      border-radius: 18px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(202, 167, 108, 0.10);
+      border-radius: 14px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ornamental Gold SVG Corner Flourishes */
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      color: var(--gold);
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .corner-tl { top: 9px; left: 9px; }
+    .corner-tr { top: 9px; right: 9px; transform: scaleX(-1); }
+    .corner-bl { bottom: 9px; left: 9px; transform: scaleY(-1); }
+    .corner-br { bottom: 9px; right: 9px; transform: scale(-1, -1); }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Brand Header */
+    .brand-header {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 4px 4px 10px;
+    }
+
+    .nd-monogram {
+      width: 96px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.32));
+    }
+
+    .brand-title-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 2px;
+      direction: rtl;
+    }
+
+    .brand-ku {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      font-size: clamp(20px, 5.6vw, 23px);
+      font-weight: 700;
+      letter-spacing: 0 !important;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.25;
+    }
+
+    .brand-divider-bar {
+      width: 1.5px;
+      height: 21px;
+      background: linear-gradient(180deg, rgba(223, 195, 144, 0.2), var(--gold), rgba(179, 141, 80, 0.2));
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .latin-word {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(20px, 5.6vw, 23px);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle-ar {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1.35;
+      margin-bottom: 3px;
+      letter-spacing: 0 !important;
+    }
+
+    .brand-tagline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .tagline-ltr {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.05em;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .tagline-dot {
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* Subtle horizontal gold divider with diamond */
+    .diamond-divider {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 4px 2px;
+    }
+
+    .diamond-divider::before,
+    .diamond-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+    }
+
+    .diamond-divider::before {
+      background: linear-gradient(90deg, rgba(202, 167, 108, 0) 0%, rgba(202, 167, 108, 0.55) 100%);
+    }
+
+    .diamond-divider::after {
+      background: linear-gradient(270deg, rgba(202, 167, 108, 0) 0%, rgba(202, 167, 108, 0.55) 100%);
+    }
+
+    .diamond {
+      width: 7px;
+      height: 7px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      transform: rotate(45deg);
+      border-radius: 1px;
+      box-shadow: 0 0 8px rgba(223, 195, 144, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* LARGE PROMINENT 5 BAG CATEGORY SHOWCASE */
+    .bags-showcase {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      align-items: end;
+      margin: 12px 0 14px;
+      padding: 12px 6px 11px;
+      background: rgba(24, 8, 12, 0.24);
+      border: 1px solid rgba(202, 167, 108, 0.20);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(223, 195, 144, 0.10), 0 6px 18px rgba(0, 0, 0, 0.20);
+    }
+
+    .bag-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .bag-svg {
+      display: block;
+      width: 100%;
+      height: clamp(50px, 14.2vw, 64px);
+      overflow: visible;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.34));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .bag-svg-tall {
+      height: clamp(60px, 16.8vw, 76px);
+    }
+
+    .bag-item:hover .bag-svg,
+    .bag-item:active .bag-svg {
+      transform: translateY(-2px) scale(1.04);
+      filter: drop-shadow(0 4px 12px rgba(223, 195, 144, 0.42));
+    }
+
+    .bag-label {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.3;
+      width: 100%;
+    }
+
+    .bag-ku {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      font-size: clamp(9.5px, 2.55vw, 11px);
+      font-weight: 700;
+      color: var(--ivory);
+      white-space: nowrap;
+      letter-spacing: 0 !important;
+    }
+
+    .bag-ar {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      font-size: clamp(8.5px, 2.25vw, 9.8px);
+      font-weight: 500;
+      color: var(--gold-light);
+      white-space: nowrap;
+      letter-spacing: 0 !important;
+      opacity: 0.92;
+    }
+
+    /* Primary Gold Save Contact Button */
+    .btn-primary {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 54%, var(--gold-dark) 100%);
+      color: #260E13;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:active {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #EAD4A6 0%, #D4B278 54%, #BD975A 100%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+    }
+
+    .btn-primary .btn-label {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .btn-primary .btn-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #260E13;
+    }
+
+    .btn-primary .btn-sub-rtl {
+      font-size: 10.6px;
+      font-weight: 500;
+      color: #4A1F28;
+      line-height: 1.3;
+    }
+
+    .btn-primary .btn-icon {
+      color: #260E13;
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Compact Contact Section */
+    .contact-section {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 10px 4px 4px;
+      line-height: 1.3;
+    }
+
+    .section-label-wa {
+      color: #8FE2AE;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: var(--ivory);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      flex: 1;
+      min-width: 0;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-row:hover,
+    .btn-row:active {
+      transform: translateY(-1px);
+      border-color: var(--border-gold-strong);
+      background: var(--btn-bg-hover);
+    }
+
+    .btn-row-wa {
+      background: var(--wa-bg);
+      border-color: var(--wa-border);
+    }
+
+    .btn-row-wa:hover,
+    .btn-row-wa:active {
+      background: var(--wa-bg-hover);
+      border-color: rgba(79, 209, 124, 0.65);
+    }
+
+    .row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 12.2px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ivory);
+      white-space: nowrap;
+    }
+
+    .btn-sub {
+      font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+      font-size: clamp(11.6px, 3.3vw, 12.8px);
+      font-weight: 500;
+      color: var(--gold-light);
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+    }
+
+    .btn-row-wa .btn-sub {
+      color: var(--wa-sub);
+    }
+
+    .btn-sub-email {
+      font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+      font-size: clamp(11.2px, 3vw, 12.2px);
+      font-weight: 500;
+      color: var(--gold-light);
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-sub-rtl {
+      font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+      font-size: 10.6px;
+      color: var(--muted);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    .btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Slim Square Icon-Only Copy Button */
+    .copy-btn {
+      width: 40px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--btn-bg);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:active {
+      transform: translateY(-1px);
+      border-color: var(--border-gold-strong);
+      background: var(--btn-bg-hover);
+      color: var(--gold-light);
+    }
+
+    .copy-btn.copied {
+      border-color: rgba(79, 209, 124, 0.62);
+      background: rgba(20, 52, 34, 0.65);
+      color: var(--wa-icon);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-row:focus-visible,
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    /* Clean Footer (NO duplicate bags) */
+    .card-footer {
+      position: relative;
+      z-index: 3;
+      margin-top: 14px;
+      padding-top: 10px;
+      text-align: center;
+    }
+
+    .card-footer::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, rgba(202, 167, 108, 0) 0%, rgba(202, 167, 108, 0.36) 50%, rgba(202, 167, 108, 0) 100%);
+    }
+
+    .footer-sub {
+      font-size: 9.8px;
+      color: var(--gold);
+      opacity: 0.84;
+      line-height: 1.5;
+      margin-bottom: 2px;
+    }
+
+    .footer-note {
+      font-size: 10.6px;
+      color: var(--muted);
+      opacity: 0.88;
+      line-height: 1.55;
+    }
+
+    /* Floating Gold-Bordered Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: linear-gradient(135deg, #2D1016 0%, #1E090E 100%);
+      color: var(--ivory);
+      border: 1px solid rgba(202, 167, 108, 0.65);
+      border-radius: 12px;
+      padding: 8px 18px;
+      font-size: 12.2px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 360px) {
+      .card { padding: 16px 10px 15px; }
+      .bags-showcase { gap: 3px; padding: 10px 3px 9px; }
+      .btn-row { padding: 8px 9px; }
+      .copy-btn { width: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Ornamental Gold SVG Corner Flourishes -->
+    <svg class="corner corner-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M2 22V8a6 6 0 0 1 6-6h14" />
+      <path d="M6 16V10a4 4 0 0 1 4-4h6" opacity="0.65" />
+      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+    <svg class="corner corner-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M2 22V8a6 6 0 0 1 6-6h14" />
+      <path d="M6 16V10a4 4 0 0 1 4-4h6" opacity="0.65" />
+      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+    <svg class="corner corner-bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M2 22V8a6 6 0 0 1 6-6h14" />
+      <path d="M6 16V10a4 4 0 0 1 4-4h6" opacity="0.65" />
+      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+    <svg class="corner corner-br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M2 22V8a6 6 0 0 1 6-6h14" />
+      <path d="M6 16V10a4 4 0 0 1 4-4h6" opacity="0.65" />
+      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+
+    <!-- Shared Metallic Champagne Gold SVG Gradients -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="nordGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#DFC390" />
+          <stop offset="52%" stop-color="#CAA76C" />
+          <stop offset="100%" stop-color="#B38D50" />
+        </linearGradient>
+        <linearGradient id="bagGold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#E5CEA2" />
+          <stop offset="50%" stop-color="#CAA76C" />
+          <stop offset="100%" stop-color="#B38D50" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Exact Official Brand Header -->
+    <header class="brand-header">
+      <svg class="nd-monogram" viewBox="0 0 275 229" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ND Logo">
+        <path fill="url(#nordGold)" d="M 0 0 L 170 149.4 L 170 43.2 A 72.1 72.1 0 0 1 195.8 52.0 L 195.8 176.5 A 71.5 71.5 0 0 1 173.8 184.7 L 25.2 56.2 L 25.2 228.8 L 0 228.8 Z" />
+        <path fill="url(#nordGold)" d="M 78.2 2.0 L 160.1 2.0 A 114.2 113.4 0 0 1 160.1 228.8 L 78.2 228.8 L 78.2 124.8 L 103.8 147.8 L 103.8 203.6 L 160.1 203.6 A 89.6 89.0 0 0 0 160.1 25.6 L 103.8 25.6 L 103.8 68.8 L 78.2 46.8 Z" />
+      </svg>
+
+      <h1 class="brand-title-line">
+        <span class="brand-ku">جانتای نورالدین</span>
+        <span class="brand-divider-bar" aria-hidden="true"></span>
+        <span dir="ltr" class="latin-word">NORD</span>
+      </h1>
+
+      <p class="brand-subtitle-ar" lang="ar">حقائب نورالدین</p>
+
+      <p class="brand-tagline">
+        <span class="tagline-ltr" dir="ltr">BAGS &amp; ACCESSORIES &bull; WHOLESALE</span>
+        <span class="tagline-dot">|</span>
+        <span class="rtl-text">بەکۆ</span>
+        <span class="tagline-dot">|</span>
+        <span class="rtl-text" lang="ar">جملة</span>
+      </p>
+    </header>
+
+    <div class="diamond-divider" aria-hidden="true">
+      <span class="diamond"></span>
+    </div>
+
+    <!-- LARGE PROMINENT 5 BAG CATEGORY SHOWCASE (RTL order: 1st = rightmost, 5th = leftmost) -->
+    <section class="bags-showcase" aria-label="جۆرەکانی جانتا">
+      <!-- 1. Rightmost: Women's Handbag -->
+      <div class="bag-item">
+        <svg class="bag-svg" viewBox="0 0 100 106" fill="none" stroke="url(#bagGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Double-line arched top handle -->
+          <path d="M29 44 C29 14, 71 14, 71 44" />
+          <path d="M35 44 C35 21, 65 21, 65 44" />
+          <!-- Trapezoid body with softly rounded bottom corners -->
+          <path d="M16 44 L84 44 L91 88 Q92 98 81 98 L19 98 Q8 98 9 88 Z" />
+          <!-- Curved front flap seam meeting at clasp -->
+          <path d="M15.2 49 C22 65, 36 69, 43.5 69.5" />
+          <path d="M84.8 49 C78 65, 64 69, 56.5 69.5" />
+          <!-- Rectangular clasp buckle with inner frame -->
+          <rect x="43.5" y="63.5" width="13" height="12.5" rx="2" />
+          <rect x="46.8" y="66.8" width="6.4" height="5.9" rx="1" />
+        </svg>
+        <div class="bag-label">
+          <span class="bag-ku">ئافرەتان</span>
+          <span class="bag-ar" lang="ar">نسائية</span>
+        </div>
+      </div>
+
+      <!-- 2. Backpack -->
+      <div class="bag-item">
+        <svg class="bag-svg" viewBox="0 0 92 112" fill="none" stroke="url(#bagGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Double-line top carrying loop -->
+          <path d="M35 22 C35 9, 57 9, 57 22" />
+          <path d="M39.5 22 C39.5 14, 52.5 14, 52.5 22" />
+          <!-- Main arched backpack body -->
+          <path d="M16 56 C16 28, 30 19, 46 19 C62 19, 76 28, 76 56 L76 92 Q76 102 65 102 L27 102 Q16 102 16 92 Z" />
+          <!-- Subtle inner seam arch -->
+          <path d="M22 46 C26 30, 36 25, 46 25 C56 25, 66 30, 70 46" />
+          <!-- Small horizontal rectangular brand patch -->
+          <rect x="38" y="40" width="16" height="6" rx="1.5" />
+          <!-- Rounded front zippered pocket -->
+          <path d="M25 70 Q25 62 33 62 L59 62 Q67 62 67 70 L67 91 Q67 97 60 97 L32 97 Q25 97 25 91 Z" />
+          <line x1="25.5" y1="73" x2="66.5" y2="73" />
+          <!-- Tiny zipper pull tab on left side -->
+          <path d="M29 73 L29 79" />
+          <!-- Left and right narrow curved side pouches -->
+          <path d="M16 68 Q9 69 9 77 L9 89 Q9 96 16 96" />
+          <path d="M76 68 Q83 69 83 77 L83 89 Q83 96 76 96" />
+        </svg>
+        <div class="bag-label">
+          <span class="bag-ku">کۆڵەپشت</span>
+          <span class="bag-ar" lang="ar">ظهر</span>
+        </div>
+      </div>
+
+      <!-- 3. Center (Taller): Rolling Travel Suitcase -->
+      <div class="bag-item">
+        <svg class="bag-svg bag-svg-tall" viewBox="0 0 82 132" fill="none" stroke="url(#bagGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Tall telescopic double-rod handle with top grip bar -->
+          <rect x="27" y="7" width="28" height="7" rx="3" />
+          <line x1="31" y1="14" x2="31" y2="33" />
+          <line x1="51" y1="14" x2="51" y2="33" />
+          <!-- Tiny curved top carrying handle -->
+          <path d="M32 33 C32 27.5, 50 27.5, 50 33" />
+          <!-- Rounded suitcase shell -->
+          <rect x="13" y="33" width="54" height="82" rx="9" />
+          <!-- 4 crisp vertical parallel ribbed grooves -->
+          <line x1="25" y1="45" x2="25" y2="103" />
+          <line x1="35" y1="45" x2="35" y2="103" />
+          <line x1="45" y1="45" x2="45" y2="103" />
+          <line x1="55" y1="45" x2="55" y2="103" />
+          <!-- Side carry handle on right edge -->
+          <path d="M67 60 L72 60 Q75 60 75 64 L75 82 Q75 86 72 86 L67 86" />
+          <!-- Bottom corner wheel guards -->
+          <path d="M18 115 L29 115 L29 118 Q29 120 27 120 L20 120 Q18 120 18 118 Z" />
+          <path d="M51 115 L62 115 L62 118 Q62 120 60 120 L53 120 Q51 120 51 118 Z" />
+          <!-- Two small circular spinner wheels -->
+          <circle cx="23.5" cy="124.5" r="4.2" />
+          <circle cx="56.5" cy="124.5" r="4.2" />
+        </svg>
+        <div class="bag-label">
+          <span class="bag-ku">سەفەر</span>
+          <span class="bag-ar" lang="ar">سفر</span>
+        </div>
+      </div>
+
+      <!-- 4. School Backpack -->
+      <div class="bag-item">
+        <svg class="bag-svg" viewBox="0 0 92 112" fill="none" stroke="url(#bagGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Small center handle loop -->
+          <path d="M39 20 C39 11, 53 11, 53 20" />
+          <!-- Two thicker curved angled shoulder straps peeking above shoulders -->
+          <path d="M22 30 Q20 13 30 15 Q34 16 36 22" />
+          <path d="M70 30 Q72 13 62 15 Q58 16 56 22" />
+          <!-- Main school backpack body -->
+          <path d="M16 55 C16 28, 30 19, 46 19 C62 19, 76 28, 76 55 L76 92 Q76 102 65 102 L27 102 Q16 102 16 92 Z" />
+          <!-- Inner curved seam line -->
+          <path d="M22 46 C26 30, 36 25, 46 25 C56 25, 66 30, 70 46" />
+          <!-- Small horizontal rectangular label patch -->
+          <rect x="38" y="40" width="16" height="6" rx="1.5" />
+          <!-- Front zippered pocket -->
+          <path d="M25 70 Q25 62 33 62 L59 62 Q67 62 67 70 L67 91 Q67 97 60 97 L32 97 Q25 97 25 91 Z" />
+          <line x1="25.5" y1="73" x2="66.5" y2="73" />
+          <!-- Zipper pull on left -->
+          <path d="M29 73 L29 79" />
+          <!-- Narrow side pouches -->
+          <path d="M16 68 Q9 69 9 77 L9 89 Q9 96 16 96" />
+          <path d="M76 68 Q83 69 83 77 L83 89 Q83 96 76 96" />
+        </svg>
+        <div class="bag-label">
+          <span class="bag-ku">قوتابخانە</span>
+          <span class="bag-ar" lang="ar">مدرسية</span>
+        </div>
+      </div>
+
+      <!-- 5. Leftmost: Tote Bag -->
+      <div class="bag-item">
+        <svg class="bag-svg" viewBox="0 0 100 106" fill="none" stroke="url(#bagGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Two tall graceful arched double-line shoulder handles -->
+          <path d="M29 45 C29 10, 71 10, 71 45" />
+          <path d="M35 45 C35 18, 65 18, 65 45" />
+          <!-- Wide-top gently tapering trapezoid tote silhouette -->
+          <path d="M10 42 L90 42 L80 91 Q78.5 98 70 98 L30 98 Q21.5 98 20 91 Z" />
+          <!-- Rounded-oval strap attachment tabs on front face -->
+          <rect x="27.5" y="39" width="8.5" height="15" rx="3.2" fill="#37141B" />
+          <rect x="64" y="39" width="8.5" height="15" rx="3.2" fill="#37141B" />
+          <!-- Subtle curved seam arc near bottom -->
+          <path d="M26 83 C40 90, 60 90, 74 83" />
+        </svg>
+        <div class="bag-label">
+          <span class="bag-ku">دەستی</span>
+          <span class="bag-ar" lang="ar">يد</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Gold Save Contact Button -->
+    <button type="button" class="btn-primary" onclick="downloadVCard()">
+      <span class="btn-label">
+        <span class="btn-title">پاشەکەوتکردنی کۆنتاکت (Save Contact)</span>
+        <span class="btn-sub-rtl">هەموو ژمارەکان + ئیمەیل + ناونیشان (.vcf)</span>
+      </span>
+      <span class="btn-icon" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </svg>
+      </span>
+    </button>
+
+    <!-- Compact Contact Section -->
+    <section class="contact-section" aria-label="زانیاری پەیوەندیکردن">
+      <!-- 1. Direct Phone Numbers -->
+      <div class="section-label">پەیوەندیی ڕاستەوخۆ (تەلەفۆن)</div>
+
+      <div class="action-row">
+        <a class="btn-row" href="tel:+9647504487053">
+          <span class="row-main">
+            <span class="btn-title">نورالدین</span>
+            <span class="btn-sub" dir="ltr">0750 448 70 53</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('07504487053', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-row" href="tel:+9647509791010">
+          <span class="row-main">
+            <span class="btn-title">عبدالله</span>
+            <span class="btn-sub" dir="ltr">0750 979 1010</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('07509791010', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-row" href="tel:+9647739791010">
+          <span class="row-main">
+            <span class="btn-title">عبدالله</span>
+            <span class="btn-sub" dir="ltr">0773 979 1010</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('07739791010', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 2. WhatsApp Section (href populated dynamically by JS) -->
+      <div class="section-label section-label-wa">واتسئەپ (WhatsApp)</div>
+
+      <div class="action-row">
+        <a class="btn-row btn-row-wa" data-wa-num="9647504487053" target="_blank" rel="noopener noreferrer" href="#">
+          <span class="row-main">
+            <span class="btn-title">نورالدین</span>
+            <span class="btn-sub" dir="ltr">+964 750 448 70 53</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4FD17C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('07504487053', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-row btn-row-wa" data-wa-num="9647509791010" target="_blank" rel="noopener noreferrer" href="#">
+          <span class="row-main">
+            <span class="btn-title">عبدالله</span>
+            <span class="btn-sub" dir="ltr">+964 750 979 1010</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4FD17C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('07509791010', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-row btn-row-wa" data-wa-num="9647739791010" target="_blank" rel="noopener noreferrer" href="#">
+          <span class="row-main">
+            <span class="btn-title">عبدالله</span>
+            <span class="btn-sub" dir="ltr">+964 773 979 1010</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4FD17C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('07739791010', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 3. Email & Address -->
+      <div class="section-label">ئیمەیل و ناونیشان • البريد والعنوان</div>
+
+      <div class="action-row">
+        <a class="btn-row" href="mailto:nord.bags.iq@gmail.com">
+          <span class="row-stack">
+            <span class="btn-title">ناردنی ئیمەیل</span>
+            <span class="btn-sub-email" dir="ltr">nord.bags.iq@gmail.com</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('nord.bags.iq@gmail.com', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-row" id="mapsLink" target="_blank" rel="noopener noreferrer" href="#">
+          <span class="row-stack">
+            <span class="btn-title">ناونیشان ، عنوان</span>
+            <span class="btn-sub-rtl">بازاری شێخ الله نزیک دۆلار فرۆشان • سوق شيخ الله قرب الصرافين</span>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="copy-btn" onclick="copyText('بازاری شێخ الله نزیک دۆلار فرۆشان • سوق شيخ الله قرب الصرافين', this)" aria-label="کۆپی" title="کۆپی">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Clean Footer (NO duplicate bags) -->
+    <footer class="card-footer">
+      <p class="footer-sub">کارتێکی دیجیتاڵی • بطاقة رقمية • DIGITAL BUSINESS CARD</p>
+      <p class="footer-note">هەولێر - بازاری شێخ الله • بە یەک کرتە دەستت بە هەموو زانیارییەکان دەگات</p>
+    </footer>
+  </main>
+
+  <!-- Floating Gold-Bordered Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const waBase = ['https:', '', 'wa' + '.me', ''].join('/');
+    const mapUrl = ['https:', '', 'maps.app.goo.gl', 'QH5ARuupMAA5s5xw6?g_st=ic'].join('/');
+
+    const COPY_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>';
+    const CHECK_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>';
+
+    // Dynamically set WhatsApp and Google Maps URLs
+    document.addEventListener("DOMContentLoaded", function () {
+      const mapsAnchor = document.getElementById("mapsLink");
+      if (mapsAnchor) {
+        mapsAnchor.href = mapUrl;
+      }
+
+      const waAnchors = document.querySelectorAll("[data-wa-num]");
+      waAnchors.forEach(function (anchor) {
+        const digits = anchor.getAttribute("data-wa-num");
+        if (digits) {
+          anchor.href = waBase + digits;
+        }
+      });
+    });
+
+    // Toast notification
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function markCopied(btn) {
+      if (btn) {
+        btn.classList.add("copied");
+        btn.innerHTML = CHECK_ICON_SVG;
+        setTimeout(function () {
+          btn.classList.remove("copied");
+          btn.innerHTML = COPY_ICON_SVG;
+        }, 1500);
+      }
+      showToast("کۆپی کرا!");
+    }
+
+    function fallbackCopy(text, btn) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        markCopied(btn);
+      } catch (err) {
+        showToast("نەتوانرا کۆپی بکرێت");
+      }
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          markCopied(btn);
+        }).catch(function () {
+          fallbackCopy(text, btn);
+        });
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    // Generate and download UTF-8 vCard 3.0
+    function downloadVCard() {
+      try {
+        const vcard = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:نورالدین;جانتای;;;",
+          "FN:NORD | جانتای نورالدین",
+          "ORG:NORD | جانتای نورالدین",
+          "TITLE:فرۆشتنی جانتا بە کۆ • تجارة الحقائب بالجملة",
+          "TEL;TYPE=CELL,VOICE:+9647504487053",
+          "TEL;TYPE=CELL,VOICE:+9647509791010",
+          "TEL;TYPE=CELL,VOICE:+9647739791010",
+          "EMAIL;TYPE=PREF,INTERNET:nord.bags.iq@gmail.com",
+          "URL:" + mapUrl,
+          "ADR;TYPE=WORK:;;بازاری شێخ الله نزیک دۆلار فرۆشان - سوق شيخ الله قرب الصرافين;هەولێر;;;عێراق",
+          "END:VCARD"
+        ].join("\r\n");
+
+        const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "NORD-Jantay-Nuraddin.vcf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1200);
+
+        showToast("فایلی کۆنتاکتەکە (.vcf) ئامادەکرا و دابەزێنرا");
+      } catch (err) {
+        showToast("هەڵەیەک ڕوویدا لە ئامادەکردنی فایلی کۆنتاکت");
+      }
+    }
+  </script>
+</body>
+</html>
